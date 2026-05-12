@@ -1,0 +1,89 @@
+PROCEDIMIENTOS DE GESTIÓN DE INVENTARIO - RetailCorp México
+
+Documento de referencia operativa | Versión 2.1 | Marzo 2026
+
+PARTE 1: RECEPCIÓN DE MERCANCÍA
+
+1.1 Proceso de Recepción
+1. El proveedor agenda su entrega con 24 horas de anticipación a través del portal de proveedores.
+2. Al llegar al andén de descarga, el oficial de seguridad verifica la documentación (factura, orden de compra, guía de transporte).
+3. El responsable de almacén verifica la mercancía contra la orden de compra:
+   - Cantidad de cajas/bultos vs. lo documentado.
+   - Estado del empaque (sin daños, humedad o signos de manipulación).
+   - Temperatura de productos refrigerados/congelados con termómetro infrarrojo.
+4. Se registra la recepción en el sistema SAP con el número de orden de compra.
+5. Las discrepancias se documentan en un "Reporte de Incidencia de Recepción" y se notifica al área de compras.
+
+1.2 Almacenamiento
+- Los productos se almacenan siguiendo el sistema PEPS (Primeras Entradas, Primeras Salidas).
+- Los productos pesados se colocan en los niveles inferiores del rack.
+- Los productos químicos de limpieza se almacenan separados de los alimentos (mínimo 3 metros).
+- La capacidad máxima de almacén no debe exceder el 85% para permitir circulación.
+
+PARTE 2: CONTEO DE INVENTARIO
+
+2.1 Inventario Cíclico
+- Se realiza conteo diario de una sección del almacén según calendario rotativo.
+- Cada sección se cuenta al menos una vez cada 30 días.
+- Los productos de alta rotación (categoría A) se cuentan semanalmente.
+- Los productos de valor alto (electrónicos >$5,000 MXN) se cuentan dos veces por semana.
+
+2.2 Inventario General
+- Se realiza un inventario general completo dos veces al año (junio y diciembre).
+- La tienda cierra medio día para el conteo (se utiliza el turno nocturno del día anterior para preparación).
+- Se contrata personal temporal de apoyo para el conteo.
+- Las diferencias superiores al 1% del valor inventariado requieren investigación del área de auditoría.
+
+2.3 Herramientas de Conteo
+- Lectores de código de barras portátiles (Zebra MC3300) sincronizados con el sistema central.
+- Aplicación móvil "RetailCount" para verificaciones rápidas desde cualquier dispositivo.
+- Etiquetas RFID en productos electrónicos de alto valor para seguimiento automatizado.
+
+PARTE 3: REABASTECIMIENTO
+
+3.1 Punto de Reorden
+- El sistema genera automáticamente órdenes de reabastecimiento cuando el stock alcanza el punto de reorden.
+- El punto de reorden se calcula como: (Venta diaria promedio × Tiempo de entrega en días) + Stock de seguridad.
+- El stock de seguridad estándar es el 20% de la venta promedio durante el tiempo de entrega.
+
+3.2 Reabastecimiento de Anaquel
+- El equipo de almacén realiza reabastecimiento de anaqueles tres veces al día:
+  - 7:00 AM (antes de apertura): reabastecimiento completo.
+  - 12:00 PM: reposición de productos de alta rotación.
+  - 6:00 PM: reposición vespertina.
+- Los anaqueles nunca deben tener más del 30% de espacio vacío visible.
+- Los productos nuevos se colocan detrás de los existentes (rotación PEPS).
+
+3.3 Transferencias entre Tiendas
+- Se permiten transferencias de inventario entre tiendas de la misma región cuando:
+  - Una tienda tiene exceso de stock (>120% del nivel óptimo) y otra tiene faltante (<50% del nivel óptimo).
+  - El costo del transporte no supera el 5% del valor de la mercancía transferida.
+- Las transferencias se registran en el sistema como "movimiento entre sucursales" con documento de envío.
+
+PARTE 4: INDICADORES CLAVE (KPIs)
+
+4.1 Métricas de Rendimiento
+- Rotación de inventario objetivo: 12 veces al año (mensual).
+- Días de inventario máximo: 30 días (promedio ponderado).
+- Tasa de agotamiento (stockout rate): máximo 2% de SKUs activos.
+- Exactitud de inventario: mínimo 98% (conteo físico vs. sistema).
+- Merma total: máximo 1.5% de ventas netas anuales.
+
+4.2 Reportes
+- Reporte diario de ventas vs. inventario disponible (generado automáticamente a las 23:00).
+- Reporte semanal de productos sin movimiento (más de 60 días en anaquel).
+- Reporte mensual de merma por categoría y tienda.
+- Dashboard en tiempo real de niveles de stock por tienda en la plataforma Databricks.
+
+PARTE 5: MANEJO DE MERMA
+
+5.1 Tipos de Merma
+- Merma conocida: producto dañado, caducado, o con defecto identificado.
+- Merma desconocida: diferencia entre inventario teórico y conteo físico (posible robo o error administrativo).
+
+5.2 Proceso de Baja
+1. El empleado identifica el producto para baja y lo reporta al líder de departamento.
+2. El líder verifica y registra la baja en el sistema con la causa correspondiente.
+3. Se toman fotografías del producto para evidencia.
+4. El producto se traslada al área de merma del almacén.
+5. Semanalmente, el gerente revisa y autoriza la destrucción o donación de los productos dados de baja.
