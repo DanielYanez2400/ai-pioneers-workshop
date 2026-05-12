@@ -1,0 +1,39 @@
+bundle:
+  name: ai-pioneers-workshop
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: "Catalogo de Unity Catalog para el workshop"
+    default: "workshop_ai_dy"
+  schema:
+    description: "Esquema donde se almacenan los datos del workshop"
+    default: "ai_pioneers_workshop"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: bu_01
+    resources:
+      jobs:
+        setup_workshop:
+          permissions:
+            - level: CAN_VIEW
+              group_name: "users"
+            - level: CAN_MANAGE
+              group_name: "Data Scientist Diners"
+
+  personal:
+    mode: development
+    workspace:
+      profile: personal_ws
+    resources:
+      jobs:
+        setup_workshop:
+          permissions:
+            - level: CAN_VIEW
+              group_name: "users"
